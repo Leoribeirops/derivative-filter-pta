@@ -113,16 +113,16 @@ USE ieee.std_logic_signed.all;
 --use ieee.numeric_std.all;
 USE work.comp_gen.all;
 
-ENTITY DER_biowear IS
+ENTITY derivative_filter IS
 GENERIC (N: integer := 16); -- Q7.9 format
 PORT (
     reset, clk, ld_l: IN STD_LOGIC;
     X: IN STD_LOGIC_VECTOR(N-1 DOWNTO 0);
     S_DER: OUT STD_LOGIC_VECTOR(N-1 DOWNTO 0)
 );
-END DER_biowear;
+END derivative_filter;
 
-ARCHITECTURE comportamento OF DER_biowear IS
+ARCHITECTURE comportamento OF derivative_filter IS
     SIGNAL X0, X1, X2, X3, X4 : STD_LOGIC_VECTOR(N-1 DOWNTO 0);
     SIGNAL X_B0, X3_inv, X_B4, XB4_inv : STD_LOGIC_VECTOR(15 DOWNTO 0);
     SIGNAL Sum00, Sum01, FIR_part: STD_LOGIC_VECTOR(15 DOWNTO 0);
